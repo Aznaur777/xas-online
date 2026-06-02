@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора — Xas-online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Xas-online (Админ)</div>
+        <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="services.html">Услуги</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+</nav>
+    </header>
+
+    <main class="auth-container" style="min-height: auto; padding: 40px 20px;">
+        <div class="auth-card" style="max-width: 600px;">
+            <h2>Управление ценами и тарифами</h2>
+            <p>Изменения мгновенно вступят в силу на страницах услуг и в калькуляторе.</p>
+            
+            <form id="adminSettingsForm">
+                <!-- Настройки калькулятора -->
+                <h3 style="text-align: left; color: #1a252f; margin-top: 20px;">1. Настройки калькулятора</h3>
+                
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Цена стандартной камеры (2 Мп), ₽:</label>
+                    <input type="number" id="admPrice2Mp" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Цена 4K камеры (8 Мп), ₽:</label>
+                    <input type="number" id="admPrice8Mp" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Стоимость монтажа за 1 камеру, ₽:</label>
+                    <input type="number" id="admPriceWork" required>
+                </div>
+
+                <!-- Настройки цен для страницы услуг -->
+                <h3 style="text-align: left; color: #1a252f; margin-top: 30px;">2. Цены в каталоге услуг</h3>
+                
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Пакет «Для дома и дачи» (от... ₽):</label>
+                    <input type="number" id="admPriceHome" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Пакет «Для бизнеса» (от... ₽):</label>
+                    <input type="number" id="admPriceBusiness" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 30px;">
+                    <label>Услуга «Обслуживание» (от... ₽):</label>
+                    <input type="number" id="admPriceService" required>
+                </div>
+                <!-- Настройки цен для каталога товаров -->
+                <h3 style="text-align: left; color: #1a252f; margin-top: 30px;">3. Цены в каталоге товаров</h3>
+                
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Купольная IP-камера 2 Мп, ₽:</label>
+                    <input type="number" id="admProdDome" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Уличная камера 4 Мп, ₽:</label>
+                    <input type="number" id="admProdStreet" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Поворотная PTZ-камера 8 Мп, ₽:</label>
+                    <input type="number" id="admProdPtz" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 30px;">
+                    <label>Видеорегистратор 8 каналов, ₽:</label>
+                    <input type="number" id="admProdNvr" required>
+                </div>
+
+                <button type="submit" class="btn-auth" style="background-color: #34495e;">Сохранить изменения</button>
+            </form>
+        </div>
+                        <!-- Исправленная форма добавления товаров в каталог -->
+        <div class="auth-card" style="max-width: 600px; margin-top: 40px;">
+            <h2>Добавить новый товар в каталог</h2>
+            <p>Заполните поля ниже, чтобы мгновенно опубликовать новый товар на сайте</p>
+            
+            <form id="adminAddProductForm">
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Название товара:</label>
+                    <input type="text" id="prodName" placeholder="Например: Поворотная Wi-Fi камера" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Ярлык товара (верхний правый угол):</label>
+                    <input type="text" id="prodBadge" placeholder="Например: Новинка, Хит, Wi-Fi" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label>Описание товара:</label>
+                    <input type="text" id="prodDesc" placeholder="Краткие характеристики товара..." required>
+                </div>
+                <div style="text-align: left; margin-bottom: 30px;">
+                    <label>Цена товара, ₽:</label>
+                    <input type="number" id="prodPrice" placeholder="Например: 4900" required>
+                </div>
+
+                <button type="submit" class="btn-auth" style="background-color: #2ecc71;">Опубликовать товар</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+    <!-- Общий файл скриптов для работы меню и авторизации -->
+    <script src="script.js"></script>
+
+    <!-- ВСТРОЕННЫЙ БЕЗОТКАЗНЫЙ СКРИПТ ДЛЯ ДОБАВЛЕНИЯ ТОВАРОВ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const productForm = document.getElementById('adminAddProductForm');
+        
+        if (productForm) {
+            productForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Отключаем перезагрузку страницы
+
+                // Считываем значения из полей ввода
+                const nameValue = document.getElementById('prodName').value;
+                const badgeValue = document.getElementById('prodBadge').value;
+                const descValue = document.getElementById('prodDesc').value;
+                const priceValue = parseInt(document.getElementById('prodPrice').value) || 0;
+
+                // Создаем объект нового товара
+                const newProduct = {
+                    name: nameValue,
+                    badge: badgeValue,
+                    desc: descValue,
+                    price: priceValue
+                };
+
+                // Извлекаем уже сохраненные товары или создаем новый пустой список
+                let customProducts = [];
+                const savedProducts = localStorage.getItem('xas_custom_products');
+                if (savedProducts) {
+                    customProducts = JSON.parse(savedProducts);
+                }
+
+                // Добавляем новый товар в список
+                customProducts.push(newProduct);
+
+                // Записываем обновленный список товаров в память браузера
+                localStorage.setItem('xas_custom_products', JSON.stringify(customProducts));
+
+                // Показываем подтверждение
+                alert('Новый товар "' + nameValue + '" успешно добавлен в каталог Xas-online!');
+                
+                // Сбрасываем текст в полях формы
+                productForm.reset();
+            });
+        }
+    });
+    </script>
+</body>
+</html>

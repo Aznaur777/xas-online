@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в личный кабинет — Xas-online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="services.html">Услуги</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+    <a href="login.html" class="btn-login-nav active">Войти</a>
+</nav>
+        <div class="phone">+7 (928) 534-06-66</div>
+    </header>
+
+    <!-- Форма входа -->
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2>Вход в личный кабинет</h2>
+            
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Ваш Email" required>
+                <input type="password" id="loginPassword" placeholder="Ваш пароль" required>
+                <button type="submit" class="btn-auth">Войти</button>
+            </form>
+            
+            <p class="auth-switch">Еще нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

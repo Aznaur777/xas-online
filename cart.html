@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина покупок — Xas-online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Меню сайта (активна вкладка Корзина) -->
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="services.html">Услуги</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="cart.html" class="active">Корзина (<span id="cartCountNav">0</span>)</a>
+            <a href="login.html" class="btn-login-nav">Войти</a>
+        </nav>
+        <div class="phone">+7 (999) 123-45-67</div>
+    </header>
+
+    <!-- Основной контент корзины -->
+    <main class="catalog-container">
+        <h1>Ваша корзина</h1>
+        <p class="subtitle">Проверьте выбранное оборудование перед оформлением заказа</p>
+
+        <div class="cart-wrapper" style="max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef2f5; text-align: left;">
+            <!-- Список выбранных товаров (сюда их добавит скрипт) -->
+            <div id="cartItemsList">
+                <p style="text-align: center; color: #7f8c8d; padding: 20px 0;">Ваша корзина пока пуста. Перейдите в каталог, чтобы выбрать оборудование.</p>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+
+            <!-- Итоговая сумма -->
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: bold; color: #1a252f;">
+                <span>Итого к оплате:</span>
+                <span><span id="cartTotalSum">0</span> ₽</span>
+            </div>
+
+            <!-- Быстрая форма заказа -->
+            <form id="cartCheckoutForm" style="margin-top: 30px; display: none;">
+                <h3 style="margin-bottom: 15px; color: #1a252f;">Данные для доставки и монтажа</h3>
+                <input type="text" id="clientCartName" placeholder="Ваше имя" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" required>
+                <input type="tel" id="clientCartPhone" placeholder="Ваш телефон" style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" required>
+                <button type="submit" class="btn-buy" style="width: 100%; padding: 14px; font-size: 16px; border: none; cursor: pointer; text-align: center; display: block;">Оформить заказ под ключ</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

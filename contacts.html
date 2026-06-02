@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Установка видеонаблюдения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Меню (такое же, как на главной, но активна вкладка Контакты) -->
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="services.html">Услуги</a>
+    <a href="contacts.html" class="active">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+    <a href="login.html" class="btn-login-nav">Войти</a>
+</nav>
+        <div class="phone">+7 (928) 534-06-66</div>
+    </header>
+
+    <!-- Основной контент контактов -->
+    <main class="contacts-container">
+        <h1>Свяжитесь с нами</h1>
+        <p>Ответим на любые вопросы и подберем оборудование за 15 минут.</p>
+
+        <div class="contacts-grid">
+            <!-- Информационный блок -->
+            <div class="contact-info">
+                <h3>Наши контакты:</h3>
+                <p><strong>Телефон:</strong> +7 (928) 534-06-66</p>
+                <p><strong>Email:</strong> dagrezident@mail.ru</p>
+                <p><strong>Адрес:</strong> г. Хасавюрт, ул. Алимханова, д. 93</p>
+                <p><strong>Режим работы:</strong> Ежедневно с 9:00 до 21:00</p>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <div class="contact-form">
+                <h3>Оставить заявку на расчет стоимости</h3>
+                <form id="callbackForm">
+
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Ваш телефон" required>
+                    <textarea placeholder="Опишите ваш объект (дом, склад, магазин...)" rows="4"></textarea>
+                    <button type="submit" class="btn-submit">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+               <!-- Блок с надежной картой-ссылкой -->
+        <div class="map-section">
+            <h2>Как к нам добраться</h2>
+            <div class="map-placeholder">
+                <div class="map-card">
+                    <div class="map-icon">📍</div>
+                    <h3>Наш адрес:</h3>
+                    <p>г. Хасвюрт, ул. Алимханова, д. 93</p>
+                    <p class="map-subtext">Пос. Северный: Ботаюртовское кольцо (3 минут пешком)</p>
+                    <a href="https://yandex.ru" target="_blank" class="btn-map">Открыть живую карту в новом окне</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</body>
+</html>

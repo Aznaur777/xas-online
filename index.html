@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Установка видеонаблюдения под ключ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта и меню (одинаковые для всех страниц) -->
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+    <a href="index.html" class="active">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="services.html">Услуги</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+    <a href="login.html" class="btn-login-nav">Войти</a>
+</nav>
+        <div class="phone">+7 (928) 534-06-66</div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <h1>Профессиональное видеонаблюдение за 1 день</h1>
+        <p>Защитите свой бизнес и дом с гарантией на оборудование до 1-го года.</p>
+        <a href="contacts.html" class="btn">Рассчитать стоимость</a>
+    </section>
+
+    <!-- Краткий блок преимуществ -->
+    <section class="features">
+        <h2>Почему выбирают нас</h2>
+        <ul>
+            <li>Бесплатный выезд на замер в день обращения</li>
+            <li>Удаленный доступ с телефона в подарок</li>
+            <li>Техподдержка 24/7 после монтажа</li>
+        </ul>
+    </section>
+        <!-- Абсолютно автономный калькулятор стоимости -->
+    <section class="calculator-section">
+        <h2>Онлайн-калькулятор стоимости Xas-online</h2>
+        <p>Выберите параметры системы, чтобы мгновенно узнать стоимость оборудования и монтажа</p>
+
+        <div class="calc-container">
+            <!-- Левая часть: Управление -->
+            <div class="calc-inputs">
+                <div class="calc-group">
+                    <label>Количество камер: <span id="cameraCount">4</span> шт.</label>
+                    <!-- Обычные кнопки вместо капризного ползунка для 100% стабильности -->
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button type="button" id="btnMinus" style="padding: 10px 20px; font-size: 18px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; background: #eee;">-</button>
+                        <button type="button" id="btnPlus" style="padding: 10px 20px; font-size: 18px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; background: #eee;">+</button>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label>Качество изображения:</label>
+                    <select id="cameraQuality">
+                        <option value="2000">Стандартное (Full HD 2 Мп) — 2 000 ₽ / шт.</option>
+                        <option value="4500">Высокое (4К Ultra HD 8 Мп) — 4 500 ₽ / шт.</option>
+                    </select>
+                </div>
+
+                <div class="calc-group options-group">
+                    <label>Дополнительные услуги:</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="optRemote" value="1500"> Удаленный доступ на телефон (+1 500 ₽)
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="optHardDrive" value="4000" checked> Жесткий диск для архива 30 дней (+4 000 ₽)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Правая часть: Накладная -->
+            <div class="calc-result" id="invoiceContent">
+                <div class="invoice-header">
+                    <h3>Предварительная накладная</h3>
+                    <p>Компания: <strong>Xas-online</strong></p>
+                </div>
+                <hr style="border: none; border-top: 1px solid #ccc; margin: 15px 0;">
+                <div class="invoice-details">
+                    <p style="display: flex; justify-content: space-between;">Камеры и кабель: <span id="resHardware">0</span> ₽</p>
+                    <p style="display: flex; justify-content: space-between;">Монтажные работы: <span id="resWork">0</span> ₽</p>
+                    <p style="display: flex; justify-content: space-between;">Дополнительные опции: <span id="resOptions">0</span> ₽</p>
+                </div>
+                <hr style="border: none; border-top: 1px solid #ccc; margin: 15px 0;">
+                <div class="invoice-total">
+                    <h4 style="display: flex; justify-content: space-between; font-size: 20px; color: #27ae60; margin: 0;">Итого под ключ: <span id="resTotal">0</span> ₽</h4>
+                </div>
+                
+                <button type="button" class="btn-print" onclick="window.print()">Скачать / Распечатать смету</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+        <!-- ОНЛАЙН-КАЛЬКУЛЯТОР, СВЯЗАННЫЙ С АДМИНКОЙ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btnMinus = document.getElementById('btnMinus');
+        const btnPlus = document.getElementById('btnPlus');
+        
+        if (btnMinus && btnPlus) {
+            const cameraCountLabel = document.getElementById('cameraCount');
+            const qualitySelect = document.getElementById('cameraQuality');
+            const optRemote = document.getElementById('optRemote');
+            const optHardDrive = document.getElementById('optHardDrive');
+
+            const resHardware = document.getElementById('resHardware');
+            const resWork = document.getElementById('resWork');
+            const resOptions = document.getElementById('resOptions');
+            const resTotal = document.getElementById('resTotal');
+
+            let currentCameras = 4;
+
+            // Читаем актуальные цены из админки (или берем базовые)
+            function getAdminSettings() {
+                const saved = localStorage.getItem('xas_settings');
+                if (saved) {
+                    return JSON.parse(saved);
+                } else {
+                    return { price2Mp: 2000, price8Mp: 4500, priceWork: 1500 };
+                }
+            }
+
+            function runCalculation() {
+                const currentSettings = getAdminSettings();
+                cameraCountLabel.textContent = currentCameras;
+
+                // Цены динамически подтягиваются из панели управления!
+                let cameraPrice = currentSettings.price2Mp;
+                if (qualitySelect && qualitySelect.selectedIndex === 1) {
+                    cameraPrice = currentSettings.price8Mp;
+                }
+                const workPricePerCamera = currentSettings.priceWork; 
+
+                const hardwareTotal = currentCameras * cameraPrice;
+                const workTotal = currentCameras * workPricePerCamera;
+                
+                let optionsTotal = 0;
+                if (optRemote && optRemote.checked) optionsTotal += 1500;
+                if (optHardDrive && optHardDrive.checked) optionsTotal += 4000;
+
+                const finalTotal = hardwareTotal + workTotal + optionsTotal;
+
+                resHardware.textContent = hardwareTotal.toLocaleString('ru-RU');
+                resWork.textContent = workTotal.toLocaleString('ru-RU');
+                resOptions.textContent = optionsTotal.toLocaleString('ru-RU');
+                resTotal.textContent = finalTotal.toLocaleString('ru-RU');
+            }
+
+            btnMinus.addEventListener('click', function() {
+                if (currentCameras > 1) { currentCameras--; runCalculation(); }
+            });
+
+            btnPlus.addEventListener('click', function() {
+                if (currentCameras < 16) { currentCameras++; runCalculation(); }
+            });
+
+            qualitySelect.addEventListener('change', runCalculation);
+            if (optRemote) optRemote.addEventListener('change', runCalculation);
+            if (optHardDrive) optHardDrive.addEventListener('change', runCalculation);
+
+            runCalculation();
+        }
+    });
+    </script>
+</body>
+</html>
+

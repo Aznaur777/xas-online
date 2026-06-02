@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Xas-online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Меню сайта -->
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="services.html">Услуги</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+    <a href="login.html" class="btn-login-nav active">Войти</a>
+</nav>
+        <div class="phone">+7 (928) 534-06-66</div>
+    </header>
+
+    <!-- Форма регистрации -->
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2>Регистрация личного кабинета</h2>
+            <p>Зарегистрируйтесь, чтобы отслеживать статус монтажа и получать скидки.</p>
+            
+            <form id="registerForm">
+                <input type="text" id="regName" placeholder="Ваше имя" required>
+                <input type="email" id="regEmail" placeholder="Ваш Email (Логин)" required>
+                <input type="password" id="regPassword" placeholder="Придумайте пароль" required>
+                <button type="submit" class="btn-auth">Создать аккаунт</button>
+            </form>
+            
+            <p class="auth-switch">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

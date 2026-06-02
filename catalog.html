@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог оборудования — Xas-online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Меню сайта (активна вкладка Каталог) -->
+    <header>
+        <div class="logo">Xas-online</div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" class="active">Каталог</a>
+            <a href="services.html">Услуги</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="cart.html">Корзина (<span id="cartCountNav">0</span>)</a>
+            <a href="login.html" class="btn-login-nav">Войти</a>
+        </nav>
+        <div class="phone">+7 (999) 123-45-67</div>
+    </header>
+
+    <!-- Основной контент каталога -->
+    <main class="catalog-container">
+        <h1>Каталог оборудования для видеонаблюдения</h1>
+        <p class="subtitle">Используем только проверенное и сертифицированное оборудование с гарантией</p>
+
+        <!-- Блок со СТАНДАРТНЫМИ товарами сайта -->
+        <div class="catalog-grid">
+            <!-- Товар 1 -->
+            <div class="product-card">
+                <div class="product-badge">Хит продаж</div>
+                <div class="product-icon">📹</div>
+                <h3>Купольная IP-камера 2 Мп</h3>
+                <p class="product-desc">Full HD разрешение, ИК-подсветка до 30 метров, прочный пластиковый корпус для помещений. Подходит для офисов и магазинов.</p>
+                <div class="product-footer">
+                    <span class="product-price"><span id="catPriceDome">3200</span> ₽</span>
+                    <button type="button" class="btn-buy target-add-btn" data-name="Купольная IP-камера 2 Мп" data-price="3200">Купить</button>
+                </div>
+            </div>
+
+            <!-- Товар 2 -->
+            <div class="product-card">
+                <div class="product-badge">Уличная</div>
+                <div class="product-icon">🛡️</div>
+                <h3>Уличная цилиндрическая камера 4 Мп</h3>
+                <p class="product-desc">Защита от влаги и мороза IP67, встроенный микрофон, металлической корпус. Идеальна для контроля периметра частного дома.</p>
+                <div class="product-footer">
+                    <span class="product-price"><span id="catPriceStreet">5400</span> ₽</span>
+                    <button type="button" class="btn-buy target-add-btn" data-name="Уличная цилиндрическая камера 4 Мп" data-price="5400">Купить</button>
+                </div>
+            </div>
+
+            <!-- Товар 3 -->
+            <div class="product-card">
+                <div class="product-badge">Профи</div>
+                <div class="product-icon">💎</div>
+                <h3>Поворотная PTZ-камера 4К (8 Мп)</h3>
+                <p class="product-desc">Вращение на 360 градусов, 25-кратный оптический зум, умное распознавание лиц и автомобилей. Для крупных объектов и складов.</p>
+                <div class="product-footer">
+                    <span class="product-price"><span id="catPricePtz">18900</span> ₽</span>
+                    <button type="button" class="btn-buy target-add-btn" data-name="Поворотная PTZ-камера 4К (8 Мп)" data-price="18900">Купить</button>
+                </div>
+            </div>
+
+            <!-- Товар 4 -->
+            <div class="product-card">
+                <div class="product-badge">Архив</div>
+                <div class="product-icon">🎛️</div>
+                <h3>IP-видеорегистратор на 8 каналов</h3>
+                <p class="product-desc">Запись в качестве до 4К, поддержка подключения жесткого диска до 8 Тб, синхронизация с облаком и удаленный доступ с телефона.</p>
+                <div class="product-footer">
+                    <span class="product-price"><span id="catPriceNvr">7900</span> ₽</span>
+                    <button type="button" class="btn-buy target-add-btn" data-name="IP-видеорегистратор на 8 каналов" data-price="7900">Купить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сюда будут автоматически загружаться новые товары из админки -->
+        <div class="catalog-grid" id="dynamicProductsGrid" style="margin-top: 30px;"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Xas-online. Все права защищены.</p>
+    </footer>
+
+    <!-- 🔥 ЗАЩИЩЕННЫЙ ВСТРОЕННЫЙ СКРИПТ КОРЗИНЫ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Функция обновления счетчика в шапке
+        function updateCartCounter() {
+            const cart = JSON.parse(localStorage.getItem('xas_cart')) || [];
+            const navCountElement = document.getElementById('cartCountNav');
+            if (navCountElement) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                navCountElement.textContent = totalItems;
+            }
+        }
+        updateCartCounter();
+
+        // Проверяем измененные цены из админки для базовых товаров
+        const savedSettings = localStorage.getItem('xas_settings');
+        if (savedSettings) {
+            const currentSettings = JSON.parse(savedSettings);
+            if (document.getElementById('catPriceDome') && currentSettings.prodDome) document.getElementById('catPriceDome').textContent = currentSettings.prodDome.toLocaleString('ru-RU');
+            if (document.getElementById('catPriceStreet') && currentSettings.prodStreet) document.getElementById('catPriceStreet').textContent = currentSettings.prodStreet.toLocaleString('ru-RU');
+            if (document.getElementById('catPricePtz') && currentSettings.prodPtz) document.getElementById('catPricePtz').textContent = currentSettings.prodPtz.toLocaleString('ru-RU');
+            if (document.getElementById('catPriceNvr') && currentSettings.prodNvr) document.getElementById('catPriceNvr').textContent = currentSettings.prodNvr.toLocaleString('ru-RU');
+        }
+
+        // Отрисовка НОВЫХ товаров из админки с защитой от ошибок (undefined)
+        const dynamicGrid = document.getElementById('dynamicProductsGrid');
+        const customProducts = JSON.parse(localStorage.getItem('xas_custom_products')) || [];
+
+        if (dynamicGrid && customProducts.length > 0) {
+            customProducts.forEach(function(product) {
+                // Если цена потерялась, принудительно ставим 0, чтобы функция toLocaleString не падала
+                const productPrice = parseInt(product.price) || 0; 
+                const productName = product.name || "Без названия";
+                const productBadge = product.badge || "Товар";
+                const productDesc = product.desc || "Описание отсутствует";
+
+                const productCardHTML = `
+                    <div class="product-card">
+                        <div class="product-badge">${productBadge}</div>
+                        <div class="product-icon">📦</div>
+                        <h3>${productName}</h3>
+                        <p class="product-desc">${productDesc}</p>
+                        <div class="product-footer">
+                            <span class="product-price">${productPrice.toLocaleString('ru-RU')} ₽</span>
+                            <button type="button" class="btn-buy target-add-btn" data-name="${productName}" data-price="${productPrice}">Купить</button>
+                        </div>
+                    </div>
+                `;
+                dynamicGrid.innerHTML += productCardHTML;
+            });
+        }
+
+        // Обработчик кликов "Купить"
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('target-add-btn')) {
+                const name = e.target.getAttribute('data-name');
+                const price = parseInt(e.target.getAttribute('data-price')) || 0;
+
+                let cart = JSON.parse(localStorage.getItem('xas_cart')) || [];
+                const existingItem = cart.find(item => item.name === name);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ name: name, price: price, quantity: 1 });
+                }
+
+                localStorage.setItem('xas_cart', JSON.stringify(cart));
+                updateCartCounter();
+                alert('Товар "' + name + '" успешно добавлен в корзину!');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
